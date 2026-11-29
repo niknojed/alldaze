@@ -25,7 +25,7 @@ export default function CodazePrivacyPage() {
           <li>We store what you add to Codaze so it stays in step across your phone and survives a reinstall.</li>
           <li>If you invite your coparent or your partner, they see the plan you share with them. Your Journal is only yours.</li>
           <li>We don&rsquo;t sell your data, show ads, or track you across other apps and websites.</li>
-          <li>Codaze uses your location only during a custody swap, and only when you and your coparent have both turned that on. Your coordinates never leave your phone.</li>
+          <li>Codaze uses your location only to work out when you&rsquo;ll arrive at a custody swap, and only for a swap you choose to share that for. We receive the arrival time, never where you are.</li>
           <li>You can delete your account, and everything in it, from inside the app.</li>
         </ul>
       </section>
@@ -48,15 +48,18 @@ export default function CodazePrivacyPage() {
         <dd>Entries, the photos you attach, mood check-ins, promises, rituals, and when you mark them done. Voice notes stay on your phone.</dd>
         <dt>Notifications</dt>
         <dd>If you allow notifications: a push token for each phone you use, that phone&rsquo;s time zone, and which kinds of notification you turned off.</dd>
-        <dt>Location sharing</dt>
-        <dd>Whether you and your coparent agreed to share location during swaps. While a swap is live, one of three words (on the way, close by, here) and an estimate in minutes; they are removed when the swap ends. A swap&rsquo;s record keeps the times you left, came close, arrived and confirmed. No coordinates, distances or routes.</dd>
+        <dt>A kid&rsquo;s number</dt>
+        <dd>If you save your kid&rsquo;s phone number, it is kept on the plan you share for that kid, so the other parent on that plan sees it and can change it. It is used to text your kid a swap&rsquo;s link, from your own Messages, and for nothing else. You pick it from your contacts in Apple&rsquo;s picker; Codaze never reads your address book.</dd>
+        <dt>A swap in progress</dt>
+        <dd>While a swap is in progress: which step it is at (on the way, here), its times, the arrival time if you chose to share it, and whether you said you&rsquo;re running late. They are removed within an hour of the swap ending. A swap&rsquo;s record keeps the times you left, arrived and finished. No coordinates, distances, routes or speeds. If the swap&rsquo;s text was sent, a code for its link, which stops working an hour after the swap ends.</dd>
       </dl>
 
       <h2 id="phone">What stays on your phone</h2>
       <ul>
-        <li><strong>Where you are.</strong> Codaze doesn&rsquo;t use your location unless you and your coparent both turn on <strong>Share location</strong> for your shared plan. Either of you can turn it off for both of you at any time. When it&rsquo;s on, your phone uses your location only while a custody swap is live: from the moment you tap <strong>I&rsquo;m on my way</strong> until the swap is confirmed, stopped or closed, and never for more than two hours in the background. Your phone works out how far you are from the exchange spot by itself and sends your coparent one of three words (on the way, close by, here) and an estimate in minutes. Your coordinates don&rsquo;t leave your phone. We don&rsquo;t receive or store them, we don&rsquo;t draw a map, and where you are is never given to a mapping or routing service.</li>
-        <li><strong>Where an exchange spot is.</strong> It&rsquo;s kept only on the phone you set it on. You set it from where your phone is at that moment, or by typing an address. A typed address is looked up by Apple&rsquo;s maps service on your iPhone to find the place; only the address is part of that lookup, never where you are, and we never receive the address&rsquo;s place.</li>
-        <li><strong>Location permission.</strong> Codaze asks for &ldquo;While Using the App&rdquo; and never for &ldquo;Always&rdquo;. While sharing runs, your iPhone shows its location indicator and Codaze shows &ldquo;Sharing with&rdquo; your coparent&rsquo;s name and a Stop button. If you decline, swaps work as before, without it.</li>
+        <li><strong>Where you are.</strong> Codaze uses your location for one thing: working out when you&rsquo;ll arrive at a custody swap, and only for a swap you choose to share that for. Each time you start a swap there is a switch, <strong>Share my arrival time</strong>, and it names who would see it. With it on, from the moment you tap <strong>Start</strong> until you tap <strong>I&rsquo;m here</strong>, and never for more than two hours in the background, your phone asks Apple&rsquo;s maps service how long the drive to the swap&rsquo;s place is. That request carries where your phone is and where the swap is, and goes to Apple, not to us. We receive the arrival time. We don&rsquo;t receive, store or share your coordinates, a distance, a route or a speed, and Codaze never draws a map. With the switch off, a swap uses no location at all.</li>
+        <li><strong>Where an exchange spot is.</strong> You pick a place by searching for its name or address; the words you type go to Apple&rsquo;s maps service to find it. The place&rsquo;s name and address are kept on your plan. Where it is on a map is kept only on your phone, and we never receive it.</li>
+        <li><strong>Location permission.</strong> Codaze asks for &ldquo;While Using the App&rdquo; and never for &ldquo;Always&rdquo;. While your arrival time is being read, your iPhone shows its location indicator. If you decline, swaps work without it.</li>
+        <li><strong>The link in a swap&rsquo;s text.</strong> When the other parent isn&rsquo;t on Codaze, or you saved a number for your kid, starting a swap opens your own Messages with one text: &ldquo;On my way&rdquo; and a link. You send it yourself, or cancel. Anyone who opens the link sees one sentence about the swap (your first name, your kid&rsquo;s first name, the place&rsquo;s name) and your arrival time if you shared it. It shows no map, asks for no account, and closes an hour after the swap ends. To stop links from being guessed, we count tries at links that don&rsquo;t exist against a scrambled form of the network address they came from, for an hour; nothing is kept about anyone who opens a real link.</li>
         <li><strong>Face ID.</strong> Apple handles it. Codaze only learns whether the check passed.</li>
         <li><strong>Voice notes.</strong> They stay on your phone and aren&rsquo;t uploaded.</li>
         <li><strong>Reminders.</strong> Swap, check-in, ritual and weekly reminders are scheduled on your phone and don&rsquo;t pass through a server.</li>
@@ -65,7 +68,7 @@ export default function CodazePrivacyPage() {
 
       <h2 id="push">Notifications from the other parent</h2>
       <p>
-        When someone you share a plan with does something that touches your day, our server sends your phone a notification: they&rsquo;re running late, they asked for a change or made one, they&rsquo;re close by or here during a swap you both share location for, they recorded a swap with you, or a job on an event was given, done or can&rsquo;t be done. A notification carries first names and times, and the event&rsquo;s title when it&rsquo;s about an event. It never carries a note, a reason, a mood or a place. Nothing is sent about your own actions, and nothing is sent to bring you back to the app.
+        When someone you share a plan with does something that touches your day, our server sends your phone a notification: they&rsquo;re running late, they asked for a change or made one, a swap with you is on the way, at its place or done, or a job on an event was given, done or can&rsquo;t be done. A notification carries first names and times, and the event&rsquo;s title when it&rsquo;s about an event. It never carries a note, a reason or a mood, and it names a place only for a swap in progress. On an iPhone that supports it, a swap in progress shows on your lock screen as a Live Activity instead, sent through Apple. Nothing is sent about your own actions, and nothing is sent to bring you back to the app.
       </p>
       <p>
         These are delivered through Expo&rsquo;s push service and Apple&rsquo;s. To do that, each receives your phone&rsquo;s push token and the text of the notification. You can turn notifications off in Settings, and the optional kinds off in Codaze under Me.
@@ -94,7 +97,7 @@ export default function CodazePrivacyPage() {
       <p>We rely on a few providers to run the service. They handle data only to provide their service to us:</p>
       <ul>
         <li><strong>Supabase</strong> hosts the database, file storage and sign-in, sends account emails, and stores the waitlist.</li>
-        <li><strong>Apple</strong> distributes the app through the App Store, delivers notifications to your iPhone, and looks up an address you type for an exchange spot. Apple&rsquo;s own privacy policy covers what Apple collects.</li>
+        <li><strong>Apple</strong> distributes the app through the App Store, delivers notifications to your iPhone, finds the places you search for, and works out the driving time to a swap you share your arrival time for. Apple&rsquo;s own privacy policy covers what Apple collects.</li>
         <li><strong>Expo</strong> passes notifications from our server to Apple. It receives your phone&rsquo;s push token and the notification&rsquo;s text.</li>
         <li><strong>Expo</strong> also delivers app updates. When you open Codaze it asks Expo whether a newer version of the app&rsquo;s code is available. That request includes your phone&rsquo;s platform, the app&rsquo;s version and a random id made by this install. It does not include your account or anything you have entered.</li>
         <li><strong>Hostinger</strong> hosts these web pages.</li>

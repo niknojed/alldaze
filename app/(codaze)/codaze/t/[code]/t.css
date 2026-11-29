@@ -1,0 +1,53 @@
+/* The swap link's page: plain, light, Codaze type, no chrome (T29, Part H). */
+.czt {
+  min-height: 100dvh;
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  background: #ffffff;
+  color: #1c1c1c;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+.czt-line {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
+.czt-label {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  color: #6b6b6b;
+}
+.czt-time {
+  margin: 0.125rem 0 0;
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: 3.5rem;
+  line-height: 4.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.czt-under {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+  color: #6b6b6b;
+}
+.czt-band {
+  display: block;
+  width: 100%;
+  height: 16px;
+  margin-top: 1rem;
+}
+.czt-closed {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+  color: #6b6b6b;
+}
+.czt-wait {
+  min-height: 6rem;
+  margin: 0;
+}
