@@ -35,11 +35,10 @@ export function SwapCard() {
     <div className="ui">
       <div className="ui-row">
         <Held size={44} svgRef={mark} />
-        <div className="grow">
-          <div className="ui-strong">Swap at 6:00 PM</div>
-          <div className="ui-meta tnum" aria-live="polite">
-            {done ? 'Confirmed at 6:02 PM' : 'Theo goes to Dana’s'}
-          </div>
+        {/* The app's swap row (T35): the swap, its time, Confirm; once confirmed, where the kid is and when. */}
+        <div className="grow" aria-live="polite">
+          <div className="ui-strong">{done ? 'Theo is with Dana' : 'Drop off Theo'}</div>
+          <div className="ui-meta tnum">{done ? '6:02 PM' : '6:00 PM'}</div>
         </div>
       </div>
       <div className="ui-actions">
@@ -52,7 +51,7 @@ export function SwapCard() {
             setDone(true);
           }}
         >
-          {done ? 'Confirmed' : 'Confirm handoff'}
+          {done ? 'Confirmed' : 'Confirm'}
         </button>
       </div>
     </div>
