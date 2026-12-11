@@ -1,39 +1,93 @@
-/* The swap link's page: plain, light, Codaze type, no chrome (T29, Part H). */
+/* The swap link's page: plain, light, Codaze type, no chrome (T29, Part H) —
+   and since the Live Swap's map (T45, Part D) the map on top with the card
+   under it, as the app draws the same swap. */
 .czt {
   min-height: 100dvh;
-  max-width: 28rem;
+  max-width: 30rem;
   margin: 0 auto;
-  padding: 2.5rem 1.5rem;
   background: #ffffff;
   color: #1c1c1c;
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }
-.czt-line {
-  margin: 0 0 1.5rem;
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  font-size: 1.25rem;
-  line-height: 1.35;
-  font-weight: 600;
+.czt-pad {
+  padding: 2.5rem 1.5rem;
 }
-.czt-label {
-  margin: 0;
+.czt-live {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.czt-top {
+  flex: 1 1 auto;
+  min-height: 14rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fafafa;
+  position: relative;
+}
+.czt-map {
+  position: absolute;
+  inset: 0;
+}
+.czt-mark {
+  display: block;
+}
+.czt-card {
+  position: relative;
+  margin-top: -1.5rem;
+  padding: 1.5rem 1.5rem calc(1.5rem + env(safe-area-inset-bottom));
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: #ffffff;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+}
+.czt-brand {
+  margin: 0 0 0.75rem;
   font-size: 0.9375rem;
   line-height: 1.25rem;
-  color: #6b6b6b;
+  font-weight: 500;
+  color: #727272;
+}
+.czt-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  color: #5f5f5f;
+}
+.czt-live-dot {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: #e99669;
 }
 .czt-time {
   margin: 0.125rem 0 0;
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  font-size: 3.5rem;
-  line-height: 4.25rem;
+  font-size: clamp(2.5rem, 15vw, 3.5rem);
+  line-height: 1.2;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 .czt-under {
   margin: 0;
   font-size: 1.0625rem;
   line-height: 1.5rem;
-  color: #6b6b6b;
+  color: #1c1c1c;
+}
+/* The mocks draw this line in the brand orange, which is 2.3:1 on white; it is ink here, as in the app. */
+.czt-late {
+  margin: 0.25rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  color: #1c1c1c;
 }
 .czt-band {
   display: block;
@@ -41,13 +95,141 @@
   height: 16px;
   margin-top: 1rem;
 }
+.czt-doing {
+  margin: 1rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  color: #5f5f5f;
+}
+.czt-share {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 1.25rem;
+  padding: 0.625rem 1rem;
+  border: 2px solid #1c1c1c;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1c1c1c;
+  font: inherit;
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.czt-share:active {
+  transform: scale(0.98);
+}
+.czt-who .czt-share {
+  margin-top: 0.75rem;
+}
+.czt-who-q {
+  margin: 1.25rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+.czt-sharing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.czt-sharing-line {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+}
+.czt-stop {
+  flex: none;
+  min-width: 4.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1c1c1c;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.czt-share:focus-visible,
+.czt-stop:focus-visible {
+  outline: 3px solid #1c1c1c;
+  outline-offset: 2px;
+}
+.czt-denied {
+  margin: 1.25rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  color: #5f5f5f;
+}
+.czt-end {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+.czt-end-title {
+  margin: 0;
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.875rem;
+  font-weight: 700;
+}
 .czt-closed {
   margin: 0;
   font-size: 1.0625rem;
   line-height: 1.5rem;
-  color: #6b6b6b;
+  color: #5f5f5f;
 }
 .czt-wait {
   min-height: 6rem;
   margin: 0;
+}
+/* On the map: the swap's place, the person on the way, the reader. */
+.czt-pin {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: #1c1c1c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.czt-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+.czt-dot-them {
+  background: #e99669;
+  color: #1c1c1c;
+}
+.czt-dot-me {
+  background: #3f6fd8;
+  color: #ffffff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .czt-share:active {
+    transform: none;
+  }
 }

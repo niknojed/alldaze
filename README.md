@@ -50,6 +50,7 @@ Copy `.env.example` to `.env.local` for local work. In production, set the same 
 | `NOTIFY_TO` | Where contact form notifications go |
 | `ANTHROPIC_API_KEY` | Talon |
 | `CODAZE_SUPABASE_URL`, `CODAZE_SUPABASE_ANON_KEY` | Codaze waitlist. The anon key only, never the service-role key. Without them the form says signups are paused. The table comes from `supabase/migrations/20261026000000_codaze_waitlist.sql` in the Codaze repo. |
+| `CODAZE_MAPKIT_TOKEN` | The map on a swap's link page (`/codaze/t/{code}`). A MapKit JS token from the Apple developer account that owns Codaze, restricted to `alldaze.studio`. It is sent to the browser by design; the domain restriction is what protects it. Without it the page has no map and still works. |
 
 ## Commands
 
